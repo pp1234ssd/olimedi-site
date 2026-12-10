@@ -46,7 +46,7 @@
 - [x] 診所勞健保加退保流程與申報期限｜排班考勤（clinic-labor-health-insurance-enrollment）
 - [x] 診所月底結算檢查清單｜診所經營（clinic-month-end-closing-checklist）
 - [ ] 醫材 UDI 條碼是什麼？醫療院所可以怎麼用｜庫存管理
-- [ ] 診所員工忘記打卡怎麼辦？補登流程與紀錄｜排班考勤
+- [x] 診所員工忘記打卡怎麼辦？補登流程與紀錄｜排班考勤（clinic-missed-clock-in-correction）
 - [ ] 診所耗材成本怎麼控制？從領用紀錄找出浪費｜庫存管理
 - [ ] 診所新進員工訓練清單｜診所經營
 - [ ] 診所怎麼跟醫材廠商對帳？應付帳款整理｜庫存管理
