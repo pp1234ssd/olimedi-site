@@ -128,6 +128,14 @@ def MONTH(pm,h2,p,ticks,k):
 ORG={"@context":"https://schema.org","@type":"Organization","name":"Olimedi 奧里醫療資訊","alternateName":["奧里","Olimedi"],"url":SITE+"/","logo":SITE+"/favicon.svg","slogan":"把時間還給自己","sameAs":[LINE,"https://www.facebook.com/olimedi.tw","https://www.instagram.com/olimedi2026/","https://www.threads.com/@olimedi2026"]}
 def faq_html(items): return "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q,a in items)
 def faq_ld(items): return {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in items]}
+def _extract_faqs(html):
+    import html as _html
+    _out=[]
+    for _m in _re.finditer(r'<details><summary>(.*?)</summary><p>(.*?)</p></details>', html, _re.S):
+        _q=_re.sub(r'\s+',' ',_html.unescape(_re.sub(r'<[^>]+>','',_m.group(1)))).strip()
+        _a=_re.sub(r'\s+',' ',_html.unescape(_re.sub(r'<[^>]+>','',_m.group(2)))).strip()
+        if _q and _a: _out.append((_q,_a))
+    return _out
 
 # ================= INDEX
 faq=[("Oli 系統適合哪些診所？","專為醫療院所設計，特別適合還在用紙本、Excel 或 LINE 群組處理排班、打卡與耗材的團隊。"),
@@ -374,8 +382,10 @@ def post(slug,title,desc,cat,intro,body,sources=None,related=(),date="2026-10-03
 </article>'''
     ld={"@context":"https://schema.org","@type":"BlogPosting","headline":title,"description":desc,"datePublished":date,"dateModified":date,"inLanguage":"zh-TW","mainEntityOfPage":f"{SITE}/blog/{slug}.html","image":f"{SITE}/img/og/{slug}.jpg","author":{"@type":"Organization","name":"Olimedi 奧里醫療資訊"},"publisher":{"@type":"Organization","name":"Olimedi 奧里醫療資訊","logo":{"@type":"ImageObject","url":SITE+"/favicon.svg"}}}
     bc={"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":SITE+"/"},{"@type":"ListItem","position":2,"name":"診所管理專欄","item":SITE+"/blog/"},{"@type":"ListItem","position":3,"name":cat,"item":SITE+catlink(cat)},{"@type":"ListItem","position":4,"name":title,"item":f"{SITE}/blog/{slug}.html"}]}
+    _faqs=_extract_faqs(body)
+    _schema=[ld,bc]+([faq_ld(_faqs)] if _faqs else [])
     OG_JOBS.append((slug,title,cat))
-    open(f"blog/{slug}.html","w").write(page(f"blog/{slug}.html",f"{title}｜Olimedi 奧里",desc,html,"blog/",[ld,bc],og=f"/img/og/{slug}.jpg"))
+    open(f"blog/{slug}.html","w").write(page(f"blog/{slug}.html",f"{title}｜Olimedi 奧里",desc,html,"blog/",_schema,og=f"/img/og/{slug}.jpg"))
 
 import glob,json as _json
 _files=sorted(glob.glob("_build/posts/*.html"))
