@@ -336,3 +336,5 @@ footer nav{display:flex;gap:20px;flex-wrap:wrap}
 .article .tldr p{margin:0}
 .article .tldr .tldr-h{font-weight:800;color:#B5651D;font-size:15px;letter-spacing:.08em;margin-bottom:6px}
 .article details p{font-size:16px;line-height:1.85}
+/* 電腦版專欄加寬：原本 760px 固定寬度在大螢幕顯得窄 */
+@media(min-width:1100px){.article{max-width:920px;padding:64px 32px 48px}.article p,.article li{font-size:18px}.article table{font-size:17px}.article .intro{font-size:20px}}

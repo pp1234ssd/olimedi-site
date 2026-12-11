@@ -125,7 +125,7 @@ def MONTH(pm,h2,p,ticks,k):
     t="".join(f"<div><b>{a}</b>{b}</div>" for a,b in ticks)
     return f'<section style="padding-top:0"><div class="wrap"><div class="month"><div><span class="pm">{pm}</span><h2>{h2}</h2><p>{p}</p><div class="ticks">{t}</div></div><img src="img/{k}.webp" alt="{h2}" loading="lazy"></div></div></section>'
 
-ORG={"@context":"https://schema.org","@type":"Organization","name":"Olimedi 奧里醫療資訊","alternateName":["奧里","Olimedi"],"url":SITE+"/","logo":SITE+"/favicon.svg","slogan":"把時間還給自己","sameAs":[LINE,"https://www.facebook.com/olimedi.tw","https://www.instagram.com/olimedi2026/","https://www.threads.com/@olimedi2026"]}
+ORG={"@context":"https://schema.org","@type":"Organization","name":"Olimedi 奧里醫療資訊","alternateName":["奧里","Olimedi"],"url":SITE+"/","logo":SITE+"/img/logo-512.png","slogan":"把時間還給自己","description":"專為醫療院所設計的 Oli 考勤管理系統、Oli 庫存管理系統與診所開業整合服務。","areaServed":"TW","knowsLanguage":"zh-TW","contactPoint":{"@type":"ContactPoint","contactType":"customer service","url":LINE,"areaServed":"TW","availableLanguage":"zh-TW"},"sameAs":[LINE,"https://www.facebook.com/olimedi.tw","https://www.instagram.com/olimedi2026/","https://www.threads.com/@olimedi2026"]}
 def faq_html(items): return "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q,a in items)
 def faq_ld(items): return {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in items]}
 def _extract_faqs(html):
@@ -248,7 +248,7 @@ def prod(fn,name,title,desc,eyebrow,h1,lead,hero_k,hero_alt,stops,month,trust,ot
 {LINE_CTA()}
 <section style="padding-top:0"><div class="wrap center"><p>也在找{other[0]}？<a class="more" href="{other[1]}">看 Oli {other[0]} →</a></p></div></section>
 '''
-    app={"@context":"https://schema.org","@type":"SoftwareApplication","name":"Oli "+name,"applicationCategory":"BusinessApplication","operatingSystem":"Web","description":desc,"url":f"{SITE}/{fn}","image":f"{SITE}/img/{hero_k}.webp","publisher":{"@type":"Organization","name":"Olimedi 奧里醫療資訊"}}
+    app={"@context":"https://schema.org","@type":"SoftwareApplication","name":"Oli "+name,"applicationCategory":"BusinessApplication","operatingSystem":"Web","description":desc,"url":f"{SITE}/{fn}","image":f"{SITE}/img/{hero_k}.webp","inLanguage":"zh-TW","audience":{"@type":"BusinessAudience","audienceType":"醫療院所（西醫、牙醫、中醫、復健、醫美等診所）"},"featureList":[f"{x[0]}：{x[4]}" for x in stops],"publisher":{"@type":"Organization","name":"Olimedi 奧里醫療資訊","url":SITE+"/"}}
     bc={"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":SITE+"/"},{"@type":"ListItem","position":2,"name":"Oli "+name,"item":f"{SITE}/{fn}"}]}
     open(fn,"w").write(page(fn,title,desc,body,fn,[app,bc,faq_ld(PFAQ[fn])]))
 
@@ -438,6 +438,27 @@ for _c,(_cs,_h1,_desc,_lead,_plink,_pname,_kw) in CATS.items():
 urls=[("",1.0),("attendance.html",0.9),("materials.html",0.9),("services.html",0.9,"2026-11-08"),("blog/",0.8),("templates.html",0.8),("launch-checklist.html",0.7,"2026-11-08")]+[(f"blog/{v[0]}/",0.7,max([p[5] for p in POSTS if p[3]==k],default="2026-10-05")) for k,v in CATS.items() if any(p[3]==k for p in POSTS)]+[(f"blog/{p[0]}.html",0.7,p[5]) for p in POSTS]+[("privacy.html",0.3)]
 open("sitemap.xml","w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+"".join(f"  <url><loc>{SITE}/{x[0]}</loc><lastmod>{x[2] if len(x)>2 else '2026-10-03'}</lastmod><priority>{x[1]}</priority></url>\n" for x in urls)+"</urlset>\n")
 print("blog",len(POSTS))
+
+# llms.txt：給 AI 助理與 AI 搜尋讀的網站摘要（https://llmstxt.org/），內容只取網站上已有的資訊
+_ll=["# Olimedi 奧里醫療資訊","",
+"> 台灣的醫療院所管理軟體與服務：Oli 考勤管理系統、Oli 庫存管理系統，以及診所開業整合服務。適用西醫、牙醫、中醫、復健、醫美等各類診所，電腦、平板、手機瀏覽器就能用，不用安裝軟體。","",
+"## 產品與服務","",
+f"- [Oli 考勤管理系統]({SITE}/attendance.html)：早午晚三診一週一張表排班、櫃台 QR 打卡（不用買打卡鐘）、請假加班線上簽核、依診所設定自動計薪，薪資單每一行看得到算式。支援一般工時、四週變形工時與時薪人員。",
+f"- [Oli 庫存管理系統]({SITE}/materials.html)：手機掃條碼入庫（已登錄食藥署公開 UDI 資料的醫材可帶出品名與廠商）、快缺貨與快到期提醒、依近 30 天用量建議叫貨量並轉成採購單、植入物批號追溯。",
+f"- [診所開業整合服務]({SITE}/services.html)：開業地點評估、公會送件、衛生局現勘陪同、開業執照到健保特約申請；可加人事制度、耗材庫存、資訊系統規劃與開業後 90 天追蹤。",
+f"- [醫療院所免費 Excel 範本]({SITE}/templates.html)：排班表、耗材盤點表、特休計算表、診所開業檢核表。","",
+"## 試用與聯絡","",
+f"- 免費線上展示（約 20 分鐘）與報價：加入 LINE 官方帳號 {LINE}",
+"- Facebook：https://www.facebook.com/olimedi.tw",
+"- Instagram：https://www.instagram.com/olimedi2026/",
+"- Threads：https://www.threads.com/@olimedi2026",""]
+for _t,_items in [("常見問題",faq),("Oli 考勤管理系統常見問題",PFAQ["attendance.html"]),("Oli 庫存管理系統常見問題",PFAQ["materials.html"])]:
+    _ll+=[f"## {_t}",""]+[f"- {q}{_re.sub(r'<[^>]+>','',a)}" for q,a in _items]+[""]
+_ll+=["## 診所管理專欄",""]
+for _c,_v in CATS.items():
+    _pl=sorted([p for p in POSTS if p[3]==_c],key=lambda p:p[5],reverse=True)
+    if _pl: _ll+=[f"### {_c}",""]+[f"- [{t}]({SITE}/blog/{s}.html)：{d}" for s,t,d,c,i,dt in _pl]+[""]
+open("llms.txt","w",encoding="utf-8").write("\n".join(_ll))
 
 # ---- 社群分享圖（只產生缺少的；要重做就刪掉 img/og/ 裡的檔案）----
 import sys as _sys
