@@ -215,6 +215,7 @@ PFAQ={"attendance.html":[
 ("導入要多久？資料要自己從頭輸入嗎？","一般含教學約 3–5 天，依診所學習進度調整。員工資料建檔、班別與人員設定有專人協助，陪你一起完成。"),
 ('費用怎麼算？', '依診所人數與使用的系統於洽詢時說明。加 LINE 跟 Oliver 說一聲，我們安排約 20 分鐘的免費線上展示。')],
 "materials.html":[
+("診所物料管理和庫存管理是同一件事嗎？","是。有些診所習慣叫物料管理，有些叫耗材或庫存管理，指的都是藥品、耗材、醫材從入庫、領用、盤點到叫貨的管理。Oli 庫存管理系統就是處理這一段。"),
 ("掃條碼要另外買掃碼槍嗎？","不用。用手機相機掃醫療器材條碼就可以，電腦、平板、手機都能操作，不用安裝 App。"),
 ("沒有登錄 UDI 的一般耗材怎麼辦？","第一次手動建立品項，之後掃到同一個條碼就直接入庫。已登錄食藥署公開 UDI 資料的醫材，可以自動帶出品名與廠商。"),
 ("快過期、快缺貨會提醒嗎？","會。快缺貨、快到期的品項系統會提醒，領用時快到期的批號會排在前面先用。"),
@@ -271,11 +272,11 @@ prod("attendance.html","考勤管理系統",
 
 phones=f'<div class="phones">{I("mat-scan","手機掃碼入庫，自動帶出醫材品名、批號與效期","")}{I("mat-mobile","手機版總覽：庫存不足品項與建議補貨","")}</div>'
 prod("materials.html","庫存管理系統",
- "Oli庫存管理系統｜診所耗材庫存、效期、採購管理｜Olimedi 奧里",
- "專為診所設計的庫存管理系統：手機掃條碼入庫、快缺貨快過期自動提醒、依用量算出建議訂購量、植入物批號追溯。加 LINE 預約免費展示。",
+ "Oli庫存管理系統｜診所耗材庫存與物料管理、效期、採購｜Olimedi 奧里",
+ "專為診所設計的庫存管理系統，耗材、醫材物料一起管：手機掃條碼入庫、快缺貨快過期自動提醒、依用量算出建議訂購量、植入物批號追溯。加 LINE 預約免費展示。",
  "OLI 庫存管理系統",
  "<span style=\"white-space:nowrap\">診所庫存，</span><br><em>一眼看清楚</em>。",
- "庫存、效期、採購、應付帳款，一套系統管到好。手機掃條碼快速入庫，快缺貨、快過期系統會提醒你。",
+ "耗材與醫材物料的庫存、效期、採購、應付帳款，一套系統管到好。手機掃條碼快速入庫，快缺貨、快過期系統會提醒你。",
  "mat-dash","Oli 庫存管理系統總覽：庫存不足 13 項與建議補貨數量、效期提醒",
  [("掃碼入庫","b","上午 10:30","到貨","掃一下條碼，品名自動帶出來","用手機相機掃醫療器材條碼，系統查詢食藥署公開的醫療器材識別（UDI）資料，已登錄的醫材可自動帶出品名、廠商，條碼上的批號、效期也一起讀進來。",["電腦、平板、手機都能用","第一次手動建立，下次掃到直接入庫","不用安裝 App"],phones),
   ("一鍵領用","b","診中 14:00","治療前","常用組合，助理點一下就扣庫存","換藥、注射、洗牙、術前準備……把固定會用到的耗材設成套組，領用時選套組就完成，不用一樣一樣找。",["誰、什麼時候、領了什麼都有紀錄","快到期的批號自動先用"],"mat-kits"),
@@ -354,7 +355,7 @@ OG_JOBS=[]
 # ---- 專欄分類 ----
 CATS={
  "排班考勤":("attendance","診所排班與考勤管理","排班、打卡、加班費、特休、請假與勞基法出勤規定的實用整理，適用各類醫療院所。","從排班表怎麼排、四週變形工時、加班費與特休怎麼算，到打卡與出勤紀錄保存，這裡整理診所人事行政最常遇到的問題與做法。","attendance.html","Oli 考勤管理系統","排班表"),
- "庫存管理":("inventory","診所耗材與庫存管理","耗材叫貨、盤點、效期與批號追蹤、成本控制的實用整理，適用各類醫療院所。","從耗材清單怎麼建、ABC 分級盤點、效期與批號追蹤，到叫貨 SOP 與對帳，這裡整理診所庫存管理最常遇到的問題與做法。","materials.html","Oli 庫存管理系統","盤點表"),
+ "庫存管理":("inventory","診所耗材與庫存管理","診所耗材與物料的叫貨、盤點、效期與批號追蹤、成本控制的實用整理，適用各類醫療院所。","從耗材清單怎麼建、ABC 分級盤點、效期與批號追蹤，到叫貨 SOP 與對帳，這裡整理診所庫存管理（也有人稱物料管理）最常遇到的問題與做法。","materials.html","Oli 庫存管理系統","盤點表"),
  "開業籌備":("opening","診所開業籌備","診所開業流程、開業執照、建物使用類組、健保特約與衛生局現勘的實用整理，適用各類醫療院所。","從選址與建物用途、醫療機構開業申請、衛生局現勘，到健保特約與開幕前準備，這裡整理準備開業的醫師最常問的問題與做法。","services.html","診所開業整合服務","開業"),
  "診所經營":("management","診所行政與經營","行政工作清單、月底結算、人事成本、數位化導入等診所日常經營整理，適用各類醫療院所。","從每日行政清單、月底結算檢查，到人事成本與要不要導入系統的判斷，這裡整理診所經營者最常問的問題。","templates.html","免費範本","特休表"),
 }
@@ -395,7 +396,7 @@ for _f in _files:
 for _m in _meta.values():
     post(_m["slug"],_m["title"],_m["desc"],_m["cat"],_m["intro"],_m["body"],sources=[tuple(x) for x in _m.get("sources",[])],related=tuple((s,_meta[s]["title"]) for s in _m.get("related",[]) if s in _meta),date=_m.get("date","2026-10-03"))
 # blog index
-def _cards(plist): return "".join(f'<a class="post-card" href="/blog/{s}.html"><span class="tagline {tagcls(c)}" style="align-self:flex-start">{c}</span><h2>{t}</h2><p>{d}</p><span class="go">閱讀全文 →</span></a>' for s,t,d,c,i,dt in sorted(plist,key=lambda p:p[5],reverse=True))
+def _cards(plist): return "".join(f'<a class="post-card" href="/blog/{s}.html"><span class="tagline {tagcls(c)}" style="align-self:flex-start">{c}</span><h2>{t}</h2><p>{d}</p><span class="pc-date">{int(dt[:4])} 年 {int(dt[5:7])} 月 {int(dt[8:10])} 日</span><span class="go">閱讀全文 →</span></a>' for s,t,d,c,i,dt in sorted(plist,key=lambda p:p[5],reverse=True))
 def _tabs(active=None):
     items=[("/blog/","全部",active is None)]+[(f"/blog/{v[0]}/",k,active==k) for k,v in CATS.items() if any(p[3]==k for p in POSTS)]
     return '<nav class="cat-tabs" aria-label="分類">'+"".join(f'<a href="{h}"{" aria-current=\"page\"" if a else ""}>{t}</a>' for h,t,a in items)+'</nav>'
